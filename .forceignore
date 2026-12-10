@@ -2,3 +2,5 @@
 **/.git/**
 **/.sf/**
 **/.sfdx/**
+**/jsconfig.json
+**/.eslintrc.json

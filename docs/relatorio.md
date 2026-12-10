@@ -4,6 +4,19 @@
 
 Projeto em `C:\Silvio\VWFS\Salesforce` · Developer Edition `CRM-DEV`
 
+## Validação final do deploy na CRM-DEV
+
+| Verificação | Resultado |
+|---|---|
+| Commit validado | `f1d4d104d716aac4fb67f1c8a9e69c768f48b72f` |
+| ID da validação | `0Afak00000wHgPdCAK` |
+| Resultado | **Succeeded** · 74 componentes validados, 0 erros de componentes |
+| Testes Apex | **19 de 19 aprovados**, 0 falhas · 10 em `CRMCaseManagementTest` e 9 em `CRMFleetManagementTest` |
+| Cobertura Apex da validação | **95,86%** · 255 de 266 linhas executáveis, 0 avisos de cobertura |
+| Alterações aplicadas à org | **Nenhuma** · a Salesforce confirmou `checkOnly: true` |
+
+A validação foi executada a partir da cópia de trabalho limpa do commit indicado, com a CLI em modo `--dry-run` e o nível de testes `RunLocalTests`.
+
 ## Resultados na Salesforce
 
 | Operação | Resultado |

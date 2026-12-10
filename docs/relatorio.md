@@ -17,6 +17,17 @@ Projeto em `C:\Silvio\VWFS\Salesforce` · Developer Edition `CRM-DEV`
 
 A validação foi executada a partir da cópia de trabalho limpa do commit indicado, com a CLI em modo `--dry-run` e o nível de testes `RunLocalTests`.
 
+## Proteção da branch main no GitHub
+
+O repositório público usa `main` como branch predefinida e `develop` para preparar alterações. A regra ativa de `main` exige um pull request e o check obrigatório do GitHub Actions `Verify PR is from develop`. O check valida se o PR foi aberto a partir de `develop` do próprio repositório. A regra também bloqueia force pushes e a eliminação de `main`, sem exceções configuradas. [Regra de proteção da main](https://github.com/silviobrigida/salesforce/rules?ref=refs%2Fheads%2Fmain)
+
+| Teste | Resultado verificado |
+|---|---|
+| Push direto para `main` com a conta proprietária | **Bloqueado**. O GitHub devolveu `GH013` e indicou que as alterações exigem um pull request. |
+| PR de `test/main-source-rule-525dadc9` para `main` | **Merge bloqueado**. O check `Verify PR is from develop` falhou e a API do GitHub rejeitou a tentativa de merge com **HTTP 405**. [PR de teste #3](https://github.com/silviobrigida/salesforce/pull/3) · [Execução do check](https://github.com/silviobrigida/salesforce/actions/runs/48611227646/job/149383813256) |
+
+O PR de teste foi fechado sem merge e a respetiva branch remota foi apagada. Após os dois testes, `main` continuava no commit `49a7d6c9e7ba2b2647022a0e1bf9c10b86231871`.
+
 ## Resultados na Salesforce
 
 | Operação | Resultado |

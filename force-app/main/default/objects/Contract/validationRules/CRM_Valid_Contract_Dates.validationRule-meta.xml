@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CRM_Valid_Contract_Dates</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(ISBLANK(StartDate), AND(NOT(ISBLANK(CRM_End_Date__c)), CRM_End_Date__c &lt; StartDate), AND(NOT(ISBLANK(EndDate)), EndDate &lt; StartDate))</errorConditionFormula>
+    <errorMessage>Enter a Start Date and an end date on or after the Start Date.</errorMessage>
+</ValidationRule>

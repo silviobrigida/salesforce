@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CRM_Valid_VIN</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT(REGEX(VIN__c, "[A-HJ-NPR-Z0-9]{17}"))</errorConditionFormula>
+    <errorDisplayField>VIN__c</errorDisplayField>
+    <errorMessage>Enter a 17-character uppercase VIN.</errorMessage>
+</ValidationRule>

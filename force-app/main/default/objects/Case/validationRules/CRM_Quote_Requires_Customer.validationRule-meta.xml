@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CRM_Quote_Requires_Customer</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Request_Type__c, "New Contract Quote"), ISBLANK(AccountId), ISBLANK(ContactId), OR(ISBLANK(TRIM(Prospect_Company__c)), ISBLANK(TRIM(Prospect_Last_Name__c)), ISBLANK(Prospect_Email__c)))</errorConditionFormula>
+    <errorMessage>Select an existing customer or enter the prospect company, last name and email.</errorMessage>
+</ValidationRule>

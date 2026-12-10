@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CRM_Documents_Require_Customer</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Request_Type__c, "Documentation Copy"), ISBLANK(AccountId), ISBLANK(Related_Contract__c))</errorConditionFormula>
+    <errorMessage>Select an Account or a Contract for a Documentation Copy.</errorMessage>
+</ValidationRule>

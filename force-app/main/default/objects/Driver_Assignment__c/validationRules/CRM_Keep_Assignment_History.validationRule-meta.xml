@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CRM_Keep_Assignment_History</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISNEW()), OR(ISCHANGED(Contract__c), ISCHANGED(Vehicle__c), ISCHANGED(Driver__c), ISCHANGED(Assignment_Key__c)))</errorConditionFormula>
+    <errorMessage>Assignment references are immutable to preserve contract history.</errorMessage>
+</ValidationRule>

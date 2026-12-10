@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Run_Handoff</name>
+        <label>Create or associate quote</label>
+        <locationX>50</locationX>
+        <locationY>150</locationY>
+        <actionName>CRMSalesHandoff</actionName>
+        <actionType>apex</actionType>
+        <inputParameters>
+            <name>caseId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>CRMSalesHandoff</nameSegment>
+    </actionCalls>
+    <apiVersion>65.0</apiVersion>
+    <interviewLabel>CRM Case Sales Handoff {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CRM Case Sales Handoff</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Run_Handoff</targetReference>
+        </connector>
+        <filterFormula>AND(ISPICKVAL({!$Record.Request_Type__c}, "New Contract Quote"), {!$Record.Sales_Accepted__c}, OR(ISNEW(), ISCHANGED({!$Record.Sales_Accepted__c})))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

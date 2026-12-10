@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CRM_Contract_Change_Requires_Contract</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Request_Type__c, "Contract Change"), ISBLANK(Related_Contract__c))</errorConditionFormula>
+    <errorDisplayField>Related_Contract__c</errorDisplayField>
+    <errorMessage>Select the related Contract for a Contract Change.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+.sf/
+.sfdx/
+.vscode/settings.json
+node_modules/
+artifacts/
+.env
+.env.*
+*.auth
+*.log

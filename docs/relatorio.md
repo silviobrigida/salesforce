@@ -8,8 +8,8 @@ Projeto em `C:\Silvio\VWFS\Salesforce` · Developer Edition `CRM-DEV`
 
 | Verificação | Resultado |
 |---|---|
-| Commit de `main` validado | `8a2dc5e5335f03017e121bbace5c41c4e4be4e23` |
-| ID da validação | `0Afak00000wJvFlCAK` |
+| Commit de `main` validado | `2263fd0870efe04674645746be9b9d7c5e436e8b` |
+| ID da validação | `0Afak00000wKlB3CAK` |
 | Resultado | **Succeeded** · 74 componentes validados, 0 erros de componentes |
 | Testes Apex | **19 de 19 aprovados**, 0 falhas · 10 em `CRMCaseManagementTest` e 9 em `CRMFleetManagementTest` |
 | Cobertura Apex da validação | **95,86%** · 255 de 266 linhas executáveis, 0 avisos de cobertura |
@@ -34,6 +34,7 @@ O PR de teste foi fechado sem merge e a respetiva branch remota foi apagada. Ap�
 |---|---|
 | Validação sem gravação | Succeeded · `0Afak00000wHEMvCAO` · 19 testes aprovados |
 | Validação sem gravação do commit `f1d4d104d716aac4fb67f1c8a9e69c768f48b72f` | Succeeded · `0Afak00000wHgPdCAK` · 19 de 19 testes aprovados · 95,86% de cobertura Apex |
+| Validação sem gravação do commit `8a2dc5e5335f03017e121bbace5c41c4e4be4e23` | Succeeded · `0Afak00000wJvFlCAK` · 19 de 19 testes aprovados · 95,86% de cobertura Apex |
 | Deployment | Succeeded · `0Afak00000wGTsgCAG` · 74 componentes, 0 erros de componentes e 0 erros de testes |
 | Execução Apex após deployment | 19 de 19 métodos de teste aprovados · `707ak00002IuKzq` |
 | Cobertura dos componentes do projeto no deployment | **95,86%** · 255 de 266 linhas executáveis |

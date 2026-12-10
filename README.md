@@ -2,6 +2,10 @@
 
 Projeto Salesforce DX para pedidos de serviço, cotações e histórico de frota. Os metadados estão em `force-app/main/default`. Consulte o [ERD](docs/ERD.md), a [arquitetura técnica](docs/arquitetura.md) e o [relatório de execução](docs/relatorio.md).
 
+## Fluxo de alterações no GitHub
+
+Prepare as alterações em `develop` e abra um pull request de `develop` para `main`. O GitHub exige um pull request para atualizar `main`, bloqueia pushes diretos e verifica se o PR vem de `develop` deste repositório. Após o merge, sincronize a sua branch local com `origin/develop`.
+
 ## Validar e instalar na Developer Edition
 
 Use Salesforce CLI e um administrador da Developer Edition. No PowerShell do Windows, use `sf.cmd` para chamar a CLI quando a política de execução bloquear `sf.ps1`. Se `sf.cmd` estiver fora do PATH, instale a CLI oficial ou indique o caminho completo.

@@ -12,13 +12,15 @@ Projeto em `C:\Silvio\VWFS\Salesforce` · Developer Edition `CRM-DEV`
 | Deployment | Succeeded · `0Afak00000wGTsgCAG` · 74 componentes, 0 erros de componentes e 0 erros de testes |
 | Execução Apex após deployment | 19 de 19 métodos de teste aprovados · `707ak00002IuKzq` |
 | Cobertura dos componentes do projeto no deployment | **95,86%** · 255 de 266 linhas executáveis |
-| Cobertura da org reportada pela CLI | 95% |
+| Execução Apex no terminal integrado do VS Code | Passed · `707ak00002Isxf2AAB` · **19 de 19 métodos aprovados**, 0 falhas |
+| Cobertura da execução no terminal integrado | **95,86%** · 255 de 266 linhas executáveis · arredondada para 96% pela CLI |
+| Cobertura global da org reportada pela CLI | **95%** |
 | Flows com versão ativa | 2 de 2 |
 | Ensaio com dois pedidos em paralelo na Developer Edition | 1 sucesso, 1 conflito de datas, 1 vínculo gravado |
 | Dados de demonstração | 5 Cases CRM DEMO e 1 Opportunity associada, confirmados por SOQL |
 | Acesso à demonstração | CRM Sales e CRM Service atribuídos ao utilizador administrador autenticado |
 
-O resumo da CLI indicou 21 aprovações, enquanto a lista detalhada contém 19 métodos de teste nomeados, todos aprovados. O ensaio confirma a unicidade do resultado em duas transações distintas despachadas em paralelo. A duração da espera de bloqueio não foi medida.
+A execução do terminal integrado iniciou às 13:24 em 10 de dezembro de 2026 e durou 16,449 segundos de tempo de teste reportado pela CLI. O detalhe Salesforce confirma 10 métodos aprovados em `CRMCaseManagementTest` e 9 em `CRMFleetManagementTest`. O ensaio de concorrência confirma a unicidade do resultado em duas transações distintas despachadas em paralelo.
 
 ## Implementação entregue
 
@@ -46,6 +48,8 @@ Também passaram os testes de alteração coordenada de períodos, cancelamento 
 
 ## Cobertura por componente
 
+Os valores abaixo foram confirmados na execução do terminal integrado `707ak00002Isxf2AAB`.
+
 | Componente | Executadas | Total | Cobertura |
 |---|---:|---:|---:|
 | `CRMCaseIntake` | 44 | 45 | 97,78% |
@@ -69,20 +73,24 @@ Também passaram os testes de alteração coordenada de períodos, cancelamento 
 | 18/19 testes na primeira execução completa. O teste de fecho expôs o valor derivado de `Case.IsClosed` antes da persistência | A validação consulta os estados fechados da configuração Salesforce e verifica `Status`. |
 | A CLI estava ausente do PATH e a rede do sandbox não alcançava o npm | Instalada a CLI oficial no diretório de trabalho temporário e usada a execução autorizada para o OAuth e deployment. |
 | A confirmação dos Flows e a preparação do ensaio exigiram ajustes aos comandos locais | Usados `--use-tooling-api` e um ficheiro Apex temporário com extensão `.apex`. A verificação dos Flows e o ensaio passaram. |
+| O PowerShell do terminal integrado bloqueou `sf.ps1` | A execução integrada usou `sf.cmd` com a política de execução existente. |
+| A pasta do projeto abriu em Restricted Mode e a extensão Apex ficou por ativar | Depois de o utilizador confiar em `C:\Silvio\VWFS\Salesforce` em Workspace Trust, o VS Code ativou a extensão e iniciou o servidor. |
 
 ## Ferramentas verificadas
 
 | Ferramenta | Resultado |
 |---|---|
-| Java e javac | JDK 23.0.1 ativo. JDK 17.0.12 também presente. JDK 21 não encontrado. |
+| Java e javac | Eclipse Temurin JDK 21.0.13.1 LTS instalado e configurado para o projeto. |
 | Visual Studio Code | 1.148.0 x64 |
-| Salesforce Extension Pack | Não listado pelo VS Code. |
-| Salesforce CLI | 2.161.16 validada e usada com uma instalação isolada. |
+| Salesforce Extension Pack | 68.18.1 instalado e extensão Apex ativada. |
+| Salesforce CLI | 2.161.16 no PATH do utilizador. `sf.cmd` validado no terminal integrado com o alias `CRM-DEV`. |
 | Git | 2.47.0.windows.2, repositório inicializado na branch `main`. |
+
+Em 10 de dezembro de 2026 às **13:30:30**, o log do VS Code registou `Apex Language Server initialized`. O processo associado, PID `16092`, executava `apex-jorje-lsp.jar` através de `C:\Users\dfern\AppData\Local\Programs\Eclipse Adoptium\jdk-21.0.13.1+2\bin\java.exe`. A consulta da versão a esse executável confirmou **OpenJDK 21.0.13.1 LTS**.
 
 ## Executar a demonstração
 
-1. Abra `CRM-DEV` com `sf org open --target-org CRM-DEV` e selecione **Customer Requests** no App Launcher. Os dados já estão carregados.
+1. Abra `CRM-DEV` com `sf.cmd org open --target-org CRM-DEV` e selecione **Customer Requests** no App Launcher. Os dados já estão carregados.
 2. Em **Cases**, procure `CRM DEMO` e verifique **Documentation copy** na fila da Document Division. Em **Quote to accept**, marque **Sales Accepted**, grave e confirme a Opportunity em **Related**.
 3. Use o VIN `CRMFLEETDEMA00001` para rever janeiro e fevereiro. Tente adicionar o mesmo veículo ao contrato **CRM DEMO - boundary conflict** para demonstrar a colisão no dia 31 de janeiro.
-4. No terminal do projeto, execute `sf apex run test --target-org CRM-DEV --tests CRMCaseManagementTest,CRMFleetManagementTest --code-coverage --result-format human --wait 30` para repetir os testes e `./scripts/verify-concurrency.ps1 -TargetOrg CRM-DEV` para repetir a prova de concorrência em PowerShell 7.
+4. No terminal integrado, execute `sf.cmd apex run test --target-org CRM-DEV --tests CRMCaseManagementTest --tests CRMFleetManagementTest --code-coverage --result-format human --wait 10` para repetir os testes e `./scripts/verify-concurrency.ps1 -TargetOrg CRM-DEV -SalesforceCli sf.cmd` para repetir a prova de concorrência em PowerShell 7.

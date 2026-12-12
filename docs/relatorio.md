@@ -119,4 +119,29 @@ Em 10 de dezembro de 2026 às **13:30:30**, o log do VS Code registou `Apex Lang
 1. Abra `CRM-DEV` com `sf.cmd org open --target-org CRM-DEV` e selecione **Customer Requests** no App Launcher. Os dados já estão carregados.
 2. Em **Cases**, procure `CRM DEMO` e verifique **Documentation copy** na fila da Document Division. Em **Quote to accept**, marque **Sales Accepted**, grave e confirme a Opportunity em **Related**.
 3. Use o VIN `CRMFLEETDEMA00001` para rever janeiro e fevereiro. Tente adicionar o mesmo veículo ao contrato **CRM DEMO - boundary conflict** para demonstrar a colisão no dia 31 de janeiro.
-4. No terminal integrado, execute `sf.cmd apex run test --target-org CRM-DEV --tests CRMCaseManagementTest --tests CRMFleetManagementTest --code-coverage --result-format human --wait 10` para repetir os testes e `./scripts/verify-concurrency.ps1 -TargetOrg CRM-DEV -SalesforceCli sf.cmd` para repetir a prova de concorrência em PowerShell 7.
+4. No terminal integrado, execute os testes Apex.
+
+   ```powershell
+   sf.cmd apex run test --target-org CRM-DEV --tests CRMCaseManagementTest --tests CRMFleetManagementTest --code-coverage --result-format human --wait 10
+   ```
+
+5. Para o ensaio de concorrência, confirme que o terminal encontra o PowerShell 7 e a Salesforce CLI com `Get-Command pwsh.exe,sf.cmd`. Se `pwsh.exe` estiver instalado fora do PATH, use o caminho completo para o executável. Se precisar de instalar o PowerShell 7 no Windows, use `winget install --id Microsoft.PowerShell --exact --source winget`, reabra o VS Code e confirme a versão com `pwsh.exe --version`. [Instalação do PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows#install-powershell-using-winget)
+
+   A partir da pasta do projeto, execute o script numa sessão própria de PowerShell 7. A opção `-ExecutionPolicy Bypass` aplica-se a essa sessão. Se uma política de grupo bloquear a execução, verifique `Get-ExecutionPolicy -List`. [Políticas de execução do PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies#execution-policy-scope-and-precedence)
+
+   ```powershell
+   pwsh.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\verify-concurrency.ps1" -TargetOrg CRM-DEV -SalesforceCli sf.cmd
+   ```
+
+   Mostre o VIN da execução e os valores `Requests: 2`, `Succeeded: 1`, `Rejected: 1` e `Persisted: 1`. O script cria dados fictícios que permanecem na CRM-DEV.
+
+## Revalidação dos comandos na CRM-DEV em 12 de dezembro de 2026
+
+| Verificação | Resultado |
+|---|---|
+| Ferramentas e ligação | PowerShell 7.6.9 disponível no ambiente do Codex, `sf.cmd` resolvido e consulta à CRM-DEV executada. No terminal integrado, o erro `CommandNotFoundException` indicou que `pwsh.exe` não era encontrado pelo nome. |
+| Testes Apex | **Passed**, execução `707ak00002JbR7N`. Os 19 métodos de teste passaram. O resumo JSON da CLI apresentou 21 entradas aprovadas, incluindo os dois métodos de preparação, e 0 falhas. |
+| Cobertura Apex | **96%** na execução e **95%** de cobertura global da org, conforme o resumo JSON da CLI. |
+| Concorrência | **Aprovado**, VIN `CRMRACEC762F0F97C`. Dois pedidos em paralelo, um aceite, um rejeitado por sobreposição e exatamente um vínculo confirmado por SOQL. |
+
+Na primeira repetição do ensaio, a Salesforce devolveu `System.QueryException: Record Currently Unavailable` durante o bloqueio do veículo. O script passou a reconhecer essa resposta como bloqueio transitório, além de `UNABLE_TO_LOCK_ROW`, e a repetir uma vez o pedido bloqueado para confirmar a rejeição por sobreposição. A execução seguinte passou. O ajuste foi feito no script de demonstração e o ensaio não exigiu deployment de metadados.

@@ -54,7 +54,7 @@ if ($successful.Count -ne 1 -or $rejected.Count -ne 1) {
 }
 
 $rejection = $rejected[0].Result
-if ($rejection -match 'UNABLE_TO_LOCK_ROW') {
+if ($rejection -match 'UNABLE_TO_LOCK_ROW|System\.QueryException:\s*Record Currently Unavailable:') {
     $retryContract = $rejected[0].Contract
     $rejection = (& $cli data create record --target-org $TargetOrg --sobject Contract_Vehicle__c --values "Contract__c=$retryContract Vehicle__c=$vehicle" --json) -join "`n"
 }
